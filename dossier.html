@@ -23,11 +23,11 @@
     
     /* Editorial Frosted Cream Glass System (Matches Misty Sky & Butter Cream Palette) */
     .glass-card {
-      background: linear-gradient(135deg, rgba(255, 253, 245, 0.78) 0%, rgba(237, 237, 226, 0.62) 100%) !important;
-      backdrop-filter: blur(20px) saturate(135%) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(135%) !important;
-      border: 1px solid #E0DED1 !important;
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 16px 40px 0 rgba(28, 27, 22, 0.08) !important;
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(20px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+      border: 1px solid rgba(18, 17, 12, 0.12) !important;
+      box-shadow: inset 0 1px 0 0 #FFFFFF, 0 16px 40px 0 rgba(18, 17, 12, 0.09) !important;
     }
     .glass-btn {
       background: rgba(243, 241, 229, 0.88) !important;
@@ -76,22 +76,24 @@
       color: #1C1B16;
     }
 
-    /* Fixed atmospheric Misty Sky → Pale Fog → Butter Cream canvas with graph-paper grid */
+    /* Vibrant Colourful Studio Graph-Paper Canvas (matching main portfolio) */
     #fixed-bg-canvas {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      background-color: #F8F6E9;
+      background-color: #EEF29F;
       background-image:
-        linear-gradient(to right, rgba(28, 27, 22, 0.042) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(28, 27, 22, 0.042) 1px, transparent 1px),
-        radial-gradient(ellipse 85% 45% at 12% 14%, rgba(164, 182, 186, 0.34) 0%, transparent 62%),
-        radial-gradient(ellipse 70% 42% at 88% 28%, rgba(170, 182, 180, 0.24) 0%, transparent 60%),
-        radial-gradient(ellipse 65% 35% at 75% 70%, rgba(222, 220, 168, 0.18) 0%, transparent 62%),
-        linear-gradient(180deg, #A4B6BA 0%, #C4D2D0 16%, #EDEDE2 34%, #F8F6E9 58%, #F8F6E9 100%);
-      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+        linear-gradient(to right, rgba(255, 255, 255, 0.62) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.62) 1px, transparent 1px),
+        radial-gradient(ellipse 65% 55% at 12% 14%, rgba(255, 198, 222, 0.82) 0%, transparent 62%),
+        radial-gradient(ellipse 60% 50% at 88% 18%, rgba(182, 228, 248, 0.88) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 55% at 50% 50%, rgba(235, 242, 132, 0.82) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 50% at 15% 84%, rgba(214, 198, 255, 0.76) 0%, transparent 62%),
+        radial-gradient(ellipse 65% 50% at 85% 82%, rgba(186, 242, 206, 0.78) 0%, transparent 62%),
+        linear-gradient(160deg, #FBFCE2 0%, #EEF49A 45%, #E7F3FA 100%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
       z-index: -20;
       pointer-events: none;
     }

@@ -92,112 +92,134 @@
       padding: 0;
     }
 
-    /* Fixed atmospheric Misty Sky → Pale Fog → Butter Cream canvas with subtle editorial graph-paper grid */
+    /* Vibrant Colourful Studio Graph-Paper Canvas (inspired by reference images: luminous chartreuse-butter, sky, blush, lavender + crisp white grid) */
     #fixed-bg-canvas {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      background-color: #F8F6E9;
+      background-color: #EEF29F;
       background-image:
-        linear-gradient(to right, rgba(28, 27, 22, 0.042) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(28, 27, 22, 0.042) 1px, transparent 1px),
-        radial-gradient(ellipse 85% 45% at 12% 14%, rgba(164, 182, 186, 0.34) 0%, transparent 62%),
-        radial-gradient(ellipse 70% 42% at 88% 28%, rgba(170, 182, 180, 0.26) 0%, transparent 60%),
-        radial-gradient(ellipse 65% 35% at 75% 68%, rgba(222, 220, 168, 0.18) 0%, transparent 62%),
-        radial-gradient(ellipse 85% 45% at 25% 88%, rgba(196, 210, 208, 0.24) 0%, transparent 65%),
-        linear-gradient(180deg, #A4B6BA 0%, #C4D2D0 16%, #EDEDE2 34%, #F8F6E9 58%, #F8F6E9 100%);
-      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+        linear-gradient(to right, rgba(255, 255, 255, 0.62) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.62) 1px, transparent 1px),
+        radial-gradient(ellipse 65% 55% at 12% 14%, rgba(255, 198, 222, 0.82) 0%, transparent 62%),
+        radial-gradient(ellipse 60% 50% at 88% 18%, rgba(182, 228, 248, 0.88) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 55% at 50% 48%, rgba(235, 242, 132, 0.85) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 50% at 15% 84%, rgba(214, 198, 255, 0.78) 0%, transparent 62%),
+        radial-gradient(ellipse 65% 50% at 85% 82%, rgba(186, 242, 206, 0.78) 0%, transparent 62%),
+        linear-gradient(160deg, #FBFCE2 0%, #EEF49A 45%, #E7F3FA 100%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
       z-index: -20;
       pointer-events: none;
     }
 
     /* ==========================================================================
-       EDITORIAL COLLAGE / NEO-EDITORIAL TYPOGRAPHY SYSTEM
-       Tightly-tracked lowercase Instrument Serif + bold Plus Jakarta Sans marker strips
-       + UI annotation bubbles & dot-pills
+       EDITORIAL COLLAGE / PLAYFUL NEO-EDITORIAL TYPOGRAPHY SYSTEM
+       Tightly-tracked lowercase Instrument Serif (regular + italic)
+       + bold Plus Jakarta Sans inside pastel/dashed/pinned marker strips
+       + Figma-style cursor-arrow badges, speech bubbles & floating stickers
        ========================================================================== */
     .font-playfair {
       font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif !important;
       font-weight: 400;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
     .ec-title {
       font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif !important;
       font-weight: 400 !important;
-      letter-spacing: -0.03em !important;
-      line-height: 0.96 !important;
+      letter-spacing: -0.038em !important;
+      line-height: 0.92 !important;
       text-transform: lowercase;
+      position: relative;
+      display: block;
+    }
+    .ec-serif-it {
+      font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif !important;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+    }
+    .ec-sans-lead {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+      font-weight: 800;
+      font-size: 0.76em;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+      vertical-align: 0.04em;
     }
     .ec-word {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
       font-weight: 800 !important;
       font-size: 0.72em;
-      letter-spacing: -0.045em;
+      letter-spacing: -0.048em;
       line-height: 1;
       display: inline-block;
-      padding: 0.05em 0.18em 0.11em;
-      margin: 0 0.04em;
-      border-radius: 4px;
-      vertical-align: 0.06em;
+      padding: 0.06em 0.2em 0.12em;
+      margin: 0.04em 0.05em;
+      border-radius: 6px;
+      vertical-align: 0.05em;
       text-transform: lowercase;
-      box-shadow: 0 2px 0 rgba(18, 17, 12, 0.04);
+      box-shadow: 0 4px 10px rgba(18, 17, 12, 0.08);
       position: relative;
     }
-    .ec-pink {
-      background: #FBD3DF;
-      color: #12110C;
+    .ec-pink { background: #FFC2D8; color: #12110C; }
+    .ec-sage { background: #D4F07C; color: #12110C; }
+    .ec-sky { background: #C2E7F5; color: #12110C; }
+    .ec-yellow { background: #FCEB4F; color: #12110C; }
+    .ec-lavender { background: #DED1FF; color: #12110C; }
+    .ec-mint { background: #C0F0CE; color: #12110C; }
+    .ec-dashed {
+      border: 1.5px dashed rgba(18, 17, 12, 0.65);
+      border-radius: 10px;
+      padding: 0.06em 0.22em 0.12em;
     }
-    .ec-sage {
-      background: #D9E6A6;
-      color: #12110C;
-    }
-    .ec-sky {
-      background: #C8E1E6;
-      color: #12110C;
-    }
-    /* Selection bar end-pins mimicking Figma/Notion text selection */
+    .ec-tilt-l { transform: rotate(-2deg); }
+    .ec-tilt-r { transform: rotate(2deg); }
+    /* Figma-style selection end-pins */
     .ec-pin::before,
     .ec-pin::after {
       content: '';
       position: absolute;
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 9999px;
-      background: #E88DA8;
-      top: -3px;
-      left: -3px;
+      background: #FF6B9A;
+      border: 1.5px solid #FFFFFF;
+      top: -4px;
+      left: -4px;
     }
     .ec-pin::after {
       top: auto;
       left: auto;
-      bottom: -3px;
-      right: -3px;
+      bottom: -4px;
+      right: -4px;
     }
     /* Playful UI speech-bubble annotation sticker */
     .ec-bubble {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       font-family: 'Instrument Serif', Georgia, serif;
       font-style: normal;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       line-height: 1.05;
       letter-spacing: -0.01em;
-      padding: 0.42rem 0.85rem;
+      padding: 0.4rem 0.85rem;
       border-radius: 10px;
-      border: 1px solid rgba(18, 17, 12, 0.22);
-      box-shadow: 0 6px 16px rgba(18, 17, 12, 0.06);
+      border: 1px solid rgba(18, 17, 12, 0.25);
+      box-shadow: 0 6px 16px rgba(18, 17, 12, 0.08);
       color: #12110C;
       position: relative;
       white-space: nowrap;
       vertical-align: middle;
     }
-    .ec-bubble-sage { background: #CBE08F; border-color: rgba(18, 17, 12, 0.25); }
-    .ec-bubble-sky { background: #BFE0E8; border-color: rgba(18, 17, 12, 0.25); }
-    .ec-bubble-pink { background: #FBD3DF; border-color: rgba(18, 17, 12, 0.2); }
-    .ec-bubble-white { background: #FFFFFF; border-color: rgba(18, 17, 12, 0.22); }
+    .ec-bubble-sage { background: #CBE86B; }
+    .ec-bubble-sky { background: #BCE6F5; }
+    .ec-bubble-pink { background: #FFC2D8; }
+    .ec-bubble-lavender { background: #DDD0FF; }
+    .ec-bubble-yellow { background: #FCEB4F; }
+    .ec-bubble-white { background: #FFFFFF; }
     .ec-bubble::after {
       content: '';
       position: absolute;
@@ -206,10 +228,40 @@
       width: 8px;
       height: 8px;
       background: inherit;
-      border-right: 1px solid rgba(18, 17, 12, 0.22);
-      border-bottom: 1px solid rgba(18, 17, 12, 0.22);
+      border-right: 1px solid rgba(18, 17, 12, 0.25);
+      border-bottom: 1px solid rgba(18, 17, 12, 0.25);
       transform: translateX(-50%) rotate(45deg);
     }
+    /* Figma-style colored cursor-arrow collaborator pill */
+    .ec-cursor-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: -0.01em;
+      padding: 0.3rem 0.72rem;
+      border-radius: 7px;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(18, 17, 12, 0.14);
+      position: relative;
+      white-space: nowrap;
+    }
+    .ec-cursor-tag svg {
+      width: 14px;
+      height: 14px;
+      position: absolute;
+      top: -11px;
+      left: -8px;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.22));
+    }
+    .ec-cursor-blue { background: #2D9CDB; }
+    .ec-cursor-blue svg { color: #2D9CDB; }
+    .ec-cursor-purple { background: #8B6FF0; }
+    .ec-cursor-purple svg { color: #8B6FF0; }
+    .ec-cursor-pink { background: #EE6C9D; }
+    .ec-cursor-pink svg { color: #EE6C9D; }
     /* Crisp rounded dot-indicator sticker pill */
     .ec-dot-pill {
       display: inline-flex;
@@ -223,20 +275,43 @@
       border-radius: 9999px;
       background: #FFFFFF;
       color: #12110C;
-      border: 1px solid rgba(18, 17, 12, 0.16);
-      box-shadow: 0 5px 14px rgba(18, 17, 12, 0.06);
+      border: 1px solid rgba(18, 17, 12, 0.18);
+      box-shadow: 0 5px 14px rgba(18, 17, 12, 0.08);
       white-space: nowrap;
     }
     .ec-dot-pill::before {
       content: '';
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 9999px;
-      background: #F4A8BF;
+      background: #FF8FB3;
       flex-shrink: 0;
     }
-    .ec-dot-pill.dot-sage::before { background: #B8D46A; }
-    .ec-dot-pill.dot-sky::before { background: #89BFC9; }
+    .ec-dot-pill.dot-sage::before { background: #9FD432; }
+    .ec-dot-pill.dot-sky::before { background: #4BB5D8; }
+    .ec-dot-pill.dot-purple::before { background: #9D86F2; }
+    /* Cutout emoji sticker tucked near headlines */
+    .ec-sticker {
+      display: inline-block;
+      font-size: 0.62em;
+      line-height: 1;
+      vertical-align: middle;
+      filter: drop-shadow(0 5px 8px rgba(18, 17, 12, 0.18));
+      user-select: none;
+      pointer-events: none;
+      animation: ecFloat 4.2s ease-in-out infinite;
+    }
+    @keyframes ecFloat {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-5px) rotate(6deg); }
+    }
+    .ec-sticker-delay { animation-delay: 1.4s; }
+    /* Section title wrapper */
+    .ec-heading-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
 
     /* Compact editorial serif sizing tweak on cards & subtitles */
     h3.font-playfair {
@@ -271,38 +346,38 @@
        EDITORIAL FROSTED CREAM GLASS SYSTEM (Matching Reference Sky & Cream Palette)
        ========================================================================== */
     .glass-effect, .glass-card, .gold-frame-card, .wine-frame-card {
-      background: linear-gradient(135deg, rgba(255, 253, 245, 0.72) 0%, rgba(237, 237, 226, 0.52) 100%) !important;
-      backdrop-filter: blur(20px) saturate(135%) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(135%) !important;
-      border: 1px solid #E0DED1 !important;
+      background: rgba(255, 255, 255, 0.84) !important;
+      backdrop-filter: blur(20px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+      border: 1px solid rgba(18, 17, 12, 0.12) !important;
       box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
-        0 12px 32px 0 rgba(28, 27, 22, 0.06) !important;
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+        0 12px 32px 0 rgba(18, 17, 12, 0.07) !important;
       border-radius: 24px;
       color: #1C1B16 !important;
       transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .glass-effect:hover, .glass-card:hover, .gold-frame-card:hover, .wine-frame-card:hover {
-      background: linear-gradient(135deg, rgba(255, 254, 248, 0.88) 0%, rgba(225, 231, 209, 0.42) 100%) !important;
-      border-color: #C7C9A2 !important;
+      background: rgba(255, 255, 255, 0.95) !important;
+      border-color: rgba(18, 17, 12, 0.28) !important;
       box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-        0 18px 40px 0 rgba(28, 27, 22, 0.09) !important;
+        inset 0 1px 0 0 #FFFFFF,
+        0 18px 40px 0 rgba(18, 17, 12, 0.11) !important;
       transform: translateY(-4px);
     }
 
-    /* Sticky Navbar stays flat (no lift on hover) */
+    /* Sticky Navbar stays flat & bright frosted white */
     #main-nav {
-      background: rgba(248, 246, 233, 0.84) !important;
-      backdrop-filter: blur(20px) saturate(130%) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(130%) !important;
-      border-bottom: 1px solid #E0DED1 !important;
-      box-shadow: 0 4px 20px rgba(28, 27, 22, 0.04) !important;
+      background: rgba(255, 255, 255, 0.78) !important;
+      backdrop-filter: blur(20px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+      border-bottom: 1px solid rgba(18, 17, 12, 0.1) !important;
+      box-shadow: 0 4px 20px rgba(18, 17, 12, 0.05) !important;
       transform: none !important;
     }
     #main-nav:hover {
       transform: none !important;
-      background: rgba(248, 246, 233, 0.9) !important;
+      background: rgba(255, 255, 255, 0.88) !important;
     }
 
     /* Editorial Hairline Pill Button (Matches Reference "WORK WITH ME" button) */
@@ -683,7 +758,7 @@
 
       <!-- Clean Name Headline -->
       <h1 class="ec-title text-6xl sm:text-7xl lg:text-8xl text-white drop-shadow-[0_6px_26px_rgba(0,0,0,0.85)]">
-        poonji <span class="ec-word ec-pink ec-pin">sharma.</span>
+        poonji <span class="ec-word ec-pink ec-dashed ec-pin ec-tilt-l">sharma.</span> <span class="ec-sticker">⚡</span>
       </h1>
 
       <!-- Refined Description -->
@@ -783,12 +858,14 @@
 
   <!-- ==================== 4 STRATEGIC PILLARS ==================== -->
   <section id="about" class="py-24 px-6 sm:px-12 md:px-20 max-w-7xl mx-auto relative">
-    <div class="text-center max-w-2xl mx-auto mb-16">
-      <div class="inline-flex items-center gap-2 mb-3">
-        <span class="ec-dot-pill dot-sage">core philosophy</span>
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-3 mb-4 flex-wrap justify-center">
+        <span class="ec-dot-pill">core philosophy</span>
+        <span class="ec-cursor-tag ec-cursor-purple"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 10-7.5 1.8L10 21 4 2z" stroke="#fff" stroke-width="1.5"/></svg>brand strategy</span>
       </div>
       <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
-        four <span class="ec-word ec-sage">strategic</span> pillars.
+        four <span class="ec-serif-it">core</span><br class="hidden sm:block" />
+        <span class="ec-word ec-sky ec-dashed ec-tilt-l">strategic</span> pillars. <span class="ec-sticker">✨</span>
       </h2>
       <p class="text-[#4A4940] text-sm mt-3 font-normal">How I bridge the gap between creative storytelling and measurable business growth.</p>
     </div>
@@ -847,12 +924,14 @@
       
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
         <div>
-          <div class="mb-3 flex flex-wrap items-center gap-2.5">
+          <div class="mb-4 flex flex-wrap items-center gap-3">
             <span class="ec-bubble ec-bubble-sage -rotate-2">4-stage framework</span>
             <span class="ec-dot-pill">strategic methodology</span>
+            <span class="ec-cursor-tag ec-cursor-blue"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 10-7.5 1.8L10 21 4 2z" stroke="#fff" stroke-width="1.5"/></svg>playbook</span>
           </div>
           <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
-            the brand <span class="ec-word ec-pink ec-pin">strategy</span> playbook.
+            the <span class="ec-serif-it">brand</span> <span class="ec-word ec-pink ec-pin ec-tilt-r">strategy</span><br class="hidden sm:block" />
+            playbook. <span class="ec-sticker ec-sticker-delay">💡</span>
           </h2>
           <p class="text-[#465B5E] text-sm font-semibold mt-1">How I Turn Complex Innovations into Cultural Milestones</p>
         </div>
@@ -962,7 +1041,7 @@
             <span>✦</span><span>CAPABILITIES</span><span>✦</span>
           </div>
           <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
-          my <span class="ec-word ec-sky">expertise</span> in...!
+          my <span class="ec-word ec-yellow ec-dashed ec-tilt-l">expertise</span> <span class="ec-serif-it">in...!</span> <span class="ec-sticker">🪩</span>
         </h2>
         </div>
         <p class="text-[#4A4940] text-sm max-w-md font-normal">
@@ -1072,12 +1151,13 @@
 
     <!-- Header Styled in Milan Editorial Theme -->
     <div class="text-center mb-8">
-      <div class="inline-flex items-center justify-center gap-2.5 mb-4 flex-wrap">
+      <div class="inline-flex items-center justify-center gap-3 mb-4 flex-wrap">
         <span class="ec-dot-pill">featured work</span>
         <span class="ec-bubble ec-bubble-sky rotate-1">19 short-form reels</span>
+        <span class="ec-cursor-tag ec-cursor-pink"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 10-7.5 1.8L10 21 4 2z" stroke="#fff" stroke-width="1.5"/></svg>reels</span>
       </div>
       <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
-        featured <span class="ec-word ec-pink ec-pin">videos.</span>
+        featured <span class="ec-word ec-pink ec-pin ec-tilt-r">videos.</span> <span class="ec-sticker">🍒</span>
       </h2>
       <p class="text-[#4A4940] text-sm max-w-xl mx-auto mt-2 font-light">
         High-retention vertical video formats engineered for social virality, clinical education, and corporate storytelling.
@@ -1105,7 +1185,7 @@
       <!-- Bottom Info Badge Styled with Milan Luxury Aesthetics -->
       <div class="text-center mt-6 flex flex-col items-center">
         <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full glass-pill text-xs font-semibold text-[#12110C]">
-          <span class="w-2 h-2 rounded-full bg-[#E2C7B0] animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-[#FF6B9A] animate-pulse"></span>
           <span id="cf-active-badge">EXTENDED GRAPHIC &bull; HEALTHCARE STORYTELLING</span>
         </div>
         <p id="cf-active-title" class="text-lg sm:text-xl font-bold text-[#12110C] mt-2 font-playfair max-w-xl px-4"></p>
@@ -1134,12 +1214,13 @@
   <section id="anchoring" class="py-28 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto relative select-none">
     
     <div class="text-center mb-8">
-      <div class="inline-flex items-center justify-center gap-2.5 mb-4 flex-wrap">
+      <div class="inline-flex items-center justify-center gap-3 mb-4 flex-wrap">
         <span class="ec-dot-pill dot-sky">broadcast &amp; interviews</span>
-        <span class="ec-bubble ec-bubble-white -rotate-1">9 episodes</span>
+        <span class="ec-bubble ec-bubble-lavender -rotate-1">9 episodes</span>
+        <span class="ec-cursor-tag ec-cursor-blue"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 10-7.5 1.8L10 21 4 2z" stroke="#fff" stroke-width="1.5"/></svg>on air</span>
       </div>
       <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
-        long form <span class="ec-word ec-sky">videos.</span>
+        long <span class="ec-serif-it">form</span> <span class="ec-word ec-sky ec-dashed ec-tilt-l">videos.</span> <span class="ec-sticker ec-sticker-delay">🎙️</span>
       </h2>
       <p class="text-[#4A4940] text-sm max-w-xl mx-auto mt-2 font-normal">
         Broadcast journalism, executive leadership dialogues, doctor interviews, and academic panel moderation across major media channels.
@@ -1170,7 +1251,7 @@
           ✦ TELEVISION & CLINICAL JOURNALISM ✦
         </span>
         <div class="inline-flex items-center gap-2 mt-2 px-5 py-1.5 rounded-full glass-pill text-xs font-semibold text-[#12110C]">
-          <span class="w-2 h-2 rounded-full bg-[#E2C7B0] animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-[#2D9CDB] animate-pulse"></span>
           <span id="yt-active-badge">AMRITA HOSPITAL &bull; MEDICAL DIALOGUE</span>
         </div>
         <p id="yt-active-title" class="text-lg sm:text-xl font-bold text-[#12110C] mt-2 font-playfair max-w-2xl px-4"></p>
@@ -1207,11 +1288,13 @@
     <div class="max-w-7xl mx-auto px-6 sm:px-12 md:px-20">
       
       <div class="text-center max-w-3xl mx-auto mb-16">
-        <div class="inline-flex items-center gap-2 mb-3">
+        <div class="inline-flex items-center gap-3 mb-4 flex-wrap justify-center">
           <span class="ec-dot-pill dot-sage">industry leadership</span>
+          <span class="ec-bubble ec-bubble-yellow rotate-1">10+ houses</span>
         </div>
         <h3 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C] mb-4">
-          brands &amp; <span class="ec-word ec-sage">institutions</span> i've worked with.
+          brands &amp; <span class="ec-word ec-lavender ec-dashed ec-tilt-r">institutions</span><br class="hidden sm:block" />
+          <span class="ec-serif-it">i've worked with.</span> <span class="ec-sticker">⚡</span>
         </h3>
         <p class="text-[#4A4940] text-sm font-normal">
           Partnering with tier-1 healthcare networks, surgical robotics pioneers, national news broadcasters, and leading FM radio stations.
@@ -1321,12 +1404,13 @@
     
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
       <div>
-        <div class="mb-3 flex flex-wrap items-center gap-2.5">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
           <span class="ec-bubble ec-bubble-pink -rotate-1">proof of work</span>
-          <span class="ec-dot-pill dot-sage">6 launches</span>
+          <span class="ec-dot-pill dot-purple">6 launches</span>
+          <span class="ec-cursor-tag ec-cursor-purple"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 10-7.5 1.8L10 21 4 2z" stroke="#fff" stroke-width="1.5"/></svg>impact</span>
         </div>
         <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
-          executive <span class="ec-word ec-sage">case studies.</span>
+          executive <span class="ec-word ec-mint ec-dashed ec-tilt-l">case studies.</span> <span class="ec-sticker">🏆</span>
         </h2>
         <p class="text-[#465B5E] text-sm font-semibold mt-1">High-Stakes Launches & Omnichannel Campaigns</p>
       </div>
@@ -1552,8 +1636,13 @@
         <div class="inline-flex items-center gap-2 mb-2 text-[#465B5E] font-semibold text-xs tracking-widest uppercase">
           <span>✦</span><span>BEHIND THE WORK</span><span>✦</span>
         </div>
+        <div class="mb-4 flex flex-wrap items-center gap-2.5">
+          <span class="ec-dot-pill dot-sage">behind the work</span>
+          <span class="ec-cursor-tag ec-cursor-blue"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 10-7.5 1.8L10 21 4 2z" stroke="#fff" stroke-width="1.5"/></svg>story</span>
+        </div>
         <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl mb-6 text-[#12110C]">
-          your brand's key to <span class="ec-word ec-sage">better</span> marketing!
+          your brand's <span class="ec-serif-it">key to</span><br class="hidden sm:block" />
+          <span class="ec-word ec-yellow ec-dashed ec-tilt-l">better</span> marketing! <span class="ec-sticker">✨</span>
         </h2>
         
         <div class="space-y-4 text-[#4A4940] text-sm sm:text-base leading-relaxed font-normal">
@@ -1609,12 +1698,14 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
         
         <div class="lg:col-span-7">
-          <div class="mb-4 flex flex-wrap items-center gap-2.5">
+          <div class="mb-4 flex flex-wrap items-center gap-3">
             <span class="ec-dot-pill">get in touch</span>
             <span class="ec-bubble ec-bubble-sky rotate-2">let's talk!</span>
+            <span class="ec-cursor-tag ec-cursor-pink"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 10-7.5 1.8L10 21 4 2z" stroke="#fff" stroke-width="1.5"/></svg>say hi</span>
           </div>
           <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl mb-6 text-[#12110C]">
-            since you have <span class="ec-word ec-pink ec-pin">reached</span> here:
+            since you have<br class="hidden sm:block" />
+            <span class="ec-word ec-pink ec-pin ec-tilt-r">reached</span> <span class="ec-serif-it">here:</span> <span class="ec-sticker">💌</span>
           </h2>
           <p class="text-[#4A4940] text-base max-w-lg font-light mb-8">
             Whether you need a high-impact campaign strategy, surgical launch direction, keynote speaker, or healthcare marketing consultation  &mdash;  let's build something unforgettable.
@@ -1715,7 +1806,7 @@
           <span class="text-xs uppercase tracking-widest text-[#465B5E] font-bold font-mono">Brainlab &bull; Amrita Hospital Faridabad</span>
         </div>
         <h2 class="ec-title text-4xl sm:text-5xl md:text-6xl text-[#12110C]">
-          brainlab &times; <span class="ec-word ec-pink">amrita</span> hospital.
+          brainlab &times; <span class="ec-word ec-pink ec-dashed ec-tilt-l">amrita</span> <span class="ec-serif-it">hospital.</span> <span class="ec-sticker">⚡</span>
         </h2>
         <p class="text-xl sm:text-2xl font-cormorant italic text-[#465B5E] mt-2 font-bold">
           Making a breakthrough impossible to ignore.
