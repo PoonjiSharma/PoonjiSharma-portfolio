@@ -474,15 +474,13 @@
       color: #1C1B16 !important;
     }
 
-    /* Keep light/glass pill & button contrast crisp over dark Hero portrait and video card photo overlays */
-    #hero .glass-pill,
+    /* Keep light/glass pill & button contrast crisp over dark video card photo overlays & modals */
     .cf-reel-card .glass-pill,
     .cf-yt-card .glass-pill {
       background: rgba(18, 17, 12, 0.48) !important;
       border: 1px solid rgba(248, 246, 233, 0.38) !important;
       color: #F8F6E9 !important;
     }
-    #hero .glass-btn,
     .cf-reel-card .glass-btn,
     .cf-yt-card .glass-btn,
     #video-modal .glass-btn,
@@ -491,32 +489,71 @@
       border: 1px solid rgba(248, 246, 233, 0.55) !important;
       color: #FFFFFF !important;
     }
-    #hero .glass-btn:hover,
     #video-modal .glass-btn:hover,
     #youtube-modal .glass-btn:hover {
       background: #F8F6E9 !important;
       border-color: #F8F6E9 !important;
       color: #1C1B16 !important;
     }
-    #hero .glass-btn:hover svg,
-    #hero .glass-btn:hover i,
-    #hero .glass-btn:hover span {
-      color: #1C1B16 !important;
+
+    /* Depth-Layered Hero Selection Bar (mirrors reference | behind | lime-pinned frame) */
+    .hero-depth-bar {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(164, 214, 152, 0.42) 0%, rgba(212, 240, 124, 0.38) 50%, rgba(164, 214, 152, 0.42) 100%);
+      padding: 0.02em 0.16em 0.08em;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 1px rgba(212, 240, 124, 0.55);
     }
-    #hero .glass-btn-accent {
-      background: rgba(248, 246, 233, 0.92) !important;
-      border: 1px solid #DEDCA8 !important;
-      color: #1C1B16 !important;
+    .hero-depth-bar::before,
+    .hero-depth-bar::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      width: 5px;
+      background: #D7F272;
+      border-radius: 9999px;
+      box-shadow: 0 2px 8px rgba(18, 17, 12, 0.16);
     }
-    #hero .glass-btn-accent svg,
-    #hero .glass-btn-accent i,
-    #hero .glass-btn-accent span {
-      color: #1C1B16 !important;
+    .hero-depth-bar::before { left: -3px; }
+    .hero-depth-bar::after { right: -3px; }
+    .hero-depth-dot-l,
+    .hero-depth-dot-r {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #E2F785;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(18, 17, 12, 0.2);
     }
-    #hero .glass-btn-accent:hover {
-      background: #DEDCA8 !important;
-      border-color: #DEDCA8 !important;
-      color: #12110C !important;
+    .hero-depth-dot-l { bottom: -10px; left: -10px; }
+    .hero-depth-dot-r { top: -10px; right: -10px; }
+    /* Shared cutout sizing so Base_cutout & Reveal_cutout align pixel-for-pixel */
+    .hero-cutout-layer {
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: auto 84%;
+    }
+    @media (max-width: 768px) {
+      .hero-cutout-layer {
+        background-size: auto 62%;
+      }
+    }
+    .hero-widget-pill {
+      background: rgba(28, 27, 22, 0.58);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 28px rgba(18, 17, 12, 0.16);
+    }
+    .hero-vibe-pill {
+      background: rgba(226, 240, 178, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 24px rgba(18, 17, 12, 0.12);
     }
 
     /* Editorial card text contrast & glass-btn-accent inner icons stay cream */
@@ -727,64 +764,94 @@
   </div>
 
 
-  <!-- ==================== HERO SECTION WITH ARCHED PORTAL MOTIF & CURSOR SPOTLIGHT ==================== -->
-  <section id="hero" class="relative w-full h-screen overflow-hidden bg-transparent select-none" style="height: 100dvh;">
-    
-    <!-- LAYER 1: Base Image (Black Blazer Look) (z-10) -->
-    <div id="base-image-layer" 
-         class="absolute inset-0 bg-center bg-cover bg-no-repeat z-10" 
-         style="background-image: url('images/Base_image.png'); background-position: center 25%;">
-    </div>
+  <!-- ==================== HERO SECTION: TEXT-BEHIND-PORTRAIT EDITORIAL COLLAGE & CURSOR SPOTLIGHT ==================== -->
+  <section id="hero" class="relative w-full h-screen overflow-hidden bg-transparent select-none" style="height: 100dvh; min-height: 640px;">
 
-    <!-- LAYER 2: Reveal Image (White Blazer Look) with Spotlight Mask (z-20) -->
-    <div id="reveal-image-layer" 
-         class="absolute inset-0 bg-center bg-cover bg-no-repeat z-20 pointer-events-none transition-opacity duration-200" 
-         style="background-image: url('images/Reveal_image.png'); background-position: center 25%; opacity: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;">
-    </div>
+    <!-- LAYER 1: Soft Sky-to-Pastel Atmospheric Wash right over the Colourful Graph-Paper Canvas (z-10) -->
+    <div class="absolute inset-0 z-10 pointer-events-none"
+         style="background: linear-gradient(180deg, rgba(96, 152, 204, 0.42) 0%, rgba(164, 212, 238, 0.28) 38%, rgba(238, 244, 154, 0.14) 76%, rgba(255, 255, 255, 0.35) 100%);"></div>
 
-    <!-- Vignette Overlays & Clean Transition into Butter Cream Canvas (z-30) -->
-    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35 z-30 pointer-events-none"></div>
-    <div class="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-black/80 via-black/30 to-transparent z-30 pointer-events-none"></div>
-
-    <!-- Clean, Non-Overlapping Editorial Hero Content (z-40) -->
-    <div class="absolute bottom-12 sm:bottom-16 md:bottom-20 left-6 sm:left-12 lg:left-20 max-w-xl lg:max-w-2xl z-40 flex flex-col items-start text-left">
-      
-      <!-- Category Tag Pill -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-[#DEDCA8] text-xs font-semibold tracking-wider mb-4 shadow-md pointer-events-auto">
-        <span class="text-[#DEDCA8]">✦</span>
-        <span class="text-white">BRAND STRATEGIST & STORYTELLER</span>
-        <span class="text-[#DEDCA8]">✦</span>
-      </div>
-
-      <!-- Clean Name Headline -->
-      <h1 class="ec-title text-6xl sm:text-7xl lg:text-8xl text-white drop-shadow-[0_6px_26px_rgba(0,0,0,0.85)]">
-        poonji <span class="ec-word ec-pink ec-dashed ec-pin ec-tilt-l">sharma.</span> <span class="ec-sticker">⚡</span>
-      </h1>
-
-      <!-- Refined Description -->
-      <p class="text-sm sm:text-base lg:text-lg text-white/90 font-light max-w-lg mt-3.5 leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-        Architecting 360&deg; omnichannel campaigns, cultural brand narratives, healthcare breakthroughs, and synchronized media roadblocks.
+    <!-- LAYER 2: GIANT BOLD TEXT RIGHT BEHIND HER HEAD & HAIR (z-20) -->
+    <div class="absolute inset-x-0 top-[20%] sm:top-[11%] flex flex-col items-center justify-start z-20 pointer-events-none px-4 text-center">
+      <!-- Top Lead Line: mirrors "How to put text" -->
+      <p class="font-sans text-white text-xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.03em] leading-none mb-2 sm:mb-3 drop-shadow-[0_4px_18px_rgba(24,52,78,0.28)] max-w-full">
+        brand strategist &amp; <strong class="font-extrabold tracking-[-0.04em]">storyteller</strong>
       </p>
 
-      <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center gap-3 mt-6 pointer-events-auto">
-        <a href="#about" class="glass-btn px-5 py-2.5 text-xs font-semibold flex items-center gap-2 shadow-lg">
-          <span>Explore Work</span>
-          <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-[#DEDCA8]"></i>
-        </a>
-        <a href="dossier.html" target="_blank" class="glass-btn-accent px-5 py-2.5 text-xs font-semibold flex items-center gap-2 shadow-lg">
-          <span>Executive Dossier (PDF)</span>
-          <i data-lucide="file-text" class="w-3.5 h-3.5 text-white"></i>
-        </a>
+      <!-- Giant Keyword in Lime-Pinned Selection Bar: mirrors | behind | -->
+      <div class="hero-depth-bar">
+        <span class="hero-depth-dot-l" aria-hidden="true"></span>
+        <span class="hero-depth-dot-r" aria-hidden="true"></span>
+        <h1 class="font-sans font-extrabold text-white tracking-[-0.02em] leading-[0.86] drop-shadow-[0_8px_26px_rgba(24,52,78,0.22)]"
+            style="font-size: clamp(4.1rem, 15.8vw, 13rem);">
+          poonji
+        </h1>
+        <!-- Cute floating stickers tucked onto the giant letters -->
+        <span class="ec-sticker hidden sm:inline-block" style="position:absolute; top:-0.16em; left:14%; font-size:clamp(1.8rem,3.6vw,3.4rem);">🫶</span>
+        <span class="ec-sticker ec-sticker-delay hidden sm:inline-block" style="position:absolute; top:-0.1em; right:10%; font-size:clamp(1.8rem,3.4vw,3.2rem);">💫</span>
+        <span class="ec-sticker" style="position:absolute; bottom:-0.25em; left:4%; font-size:clamp(1.8rem,3.2vw,3rem);">✨</span>
       </div>
     </div>
 
-    <!-- Subtle Scroll Cue on Bottom Right -->
-    <div class="absolute bottom-0 left-0 right-0 h-14 bg-gradient-to-t from-[#F8F6E9] via-[#F8F6E9]/40 to-transparent z-30 pointer-events-none"></div>
-    <div class="hidden sm:flex absolute bottom-12 right-6 sm:right-12 lg:right-20 z-40 items-center gap-2 text-xs text-[#E1E7D1]/90 font-mono tracking-widest uppercase pointer-events-none">
-      <span>Scroll</span>
-      <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-[#DEDCA8] animate-bounce"></i>
+    <!-- LAYER 3: Transparent Cutout Base Portrait (Black Blazer + Clear Glasses) (z-30) -->
+    <div id="base-image-layer"
+         class="absolute inset-0 hero-cutout-layer z-30 pointer-events-none drop-shadow-[0_18px_40px_rgba(18,17,12,0.18)]"
+         style="background-image: url('images/Base_cutout.webp');">
     </div>
+
+    <!-- LAYER 4: Transparent Cutout Reveal Portrait (White Blazer + Visor) with Cursor Spotlight Mask (z-35) -->
+    <div id="reveal-image-layer"
+         class="absolute inset-0 hero-cutout-layer z-[35] pointer-events-none transition-opacity duration-200"
+         style="background-image: url('images/Reveal_cutout.webp'); opacity: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;">
+    </div>
+
+    <!-- LAYER 5: Playful Floating Editorial Collage Stickers & CTAs (z-40) -->
+    <!-- Left Floating Glass Widget (mirrors "Do Not Disturb: On") -->
+    <div class="hidden md:flex items-center gap-3 hero-widget-pill px-4 py-2.5 rounded-2xl absolute left-6 lg:left-16 top-[56%] z-40 pointer-events-none -rotate-2">
+      <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm">
+        <span class="text-base leading-none">🌙</span>
+      </div>
+      <div class="text-left leading-tight">
+        <span class="block text-xs font-bold text-white tracking-tight">Brand Mode</span>
+        <span class="block text-[10px] font-medium text-white/80">On &bull; Hover portrait</span>
+      </div>
+    </div>
+
+    <!-- Right Editorial Italic Script Note (mirrors "your image in Canva 👀") -->
+    <div class="hidden md:flex flex-col items-start text-left absolute right-6 lg:right-14 top-[44%] z-40 max-w-[230px] pointer-events-none rotate-1">
+      <p class="font-cormorant italic text-white text-2xl lg:text-[2.05rem] leading-[0.98] font-semibold drop-shadow-[0_3px_14px_rgba(24,52,78,0.45)]">
+        sharma.<br />brand stories<br />that stick <span class="not-italic">👀</span>
+      </p>
+      <p class="text-[10px] font-mono uppercase tracking-widest text-[#12110C]/85 bg-white/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-black/10 mt-3 leading-snug shadow-sm">
+        <strong>POONJI SHARMA</strong> &bull; 360&deg; campaigns, robotics launches &amp; broadcast
+      </p>
+    </div>
+
+    <!-- Bottom-Right Pastel Sage Vibe Pill (mirrors "Summer ⭐🌊🍸🐚 vibe") -->
+    <div class="hidden sm:inline-flex items-center gap-2 hero-vibe-pill px-4 py-2 rounded-full absolute right-6 lg:right-16 bottom-12 z-40 pointer-events-none text-xs font-medium text-[#12110C] font-playfair tracking-wide">
+      <span>360&deg;</span>
+      <span>✨</span><span>🎙️</span><span>🎬</span><span>🏆</span>
+      <span>impact</span>
+    </div>
+
+    <!-- Subtle Bottom-Left CTA Action Pills -->
+    <div class="absolute bottom-8 sm:bottom-10 left-5 sm:left-10 lg:left-16 z-40 flex flex-wrap items-center gap-2.5 pointer-events-auto">
+      <a href="#about" class="glass-btn px-5 py-2.5 text-xs font-semibold flex items-center gap-2 shadow-lg">
+        <span>Explore Work</span>
+        <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+      </a>
+      <a href="dossier.html" target="_blank" class="glass-btn-accent px-5 py-2.5 text-xs font-semibold flex items-center gap-2 shadow-lg">
+        <span>Executive Dossier</span>
+        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+      </a>
+      <span class="hidden lg:inline-flex ec-cursor-tag ec-cursor-blue ml-1 -rotate-2">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 10-7.5 1.8L10 21 4 2z" stroke="#fff" stroke-width="1.5"/></svg>
+        hover portrait
+      </span>
+    </div>
+
+    <!-- Gentle bottom seam into brand ticker -->
+    <div class="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-white/55 to-transparent z-[38] pointer-events-none"></div>
   </section>
 
 
