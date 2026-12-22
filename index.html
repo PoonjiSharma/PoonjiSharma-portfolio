@@ -9,7 +9,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,8 +22,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            playfair: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            playfair: ['Instrument Serif', 'Playfair Display', 'serif'],
             cinzel: ['Cinzel', 'serif'],
             cormorant: ['Cormorant Garamond', 'serif'],
           },
@@ -81,15 +81,9 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #F8F6E9 !important;
-      background-image:
-        radial-gradient(ellipse 85% 45% at 15% 18%, rgba(164, 182, 186, 0.28) 0%, transparent 65%),
-        radial-gradient(ellipse 75% 40% at 85% 42%, rgba(222, 220, 168, 0.16) 0%, transparent 60%),
-        radial-gradient(ellipse 90% 50% at 50% 82%, rgba(196, 210, 208, 0.22) 0%, transparent 65%),
-        linear-gradient(180deg, #C4D2D0 0%, #EDEDE2 20%, #F8F6E9 48%, #F8F6E9 100%) !important;
-      background-attachment: fixed !important;
-      background-repeat: no-repeat !important;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      background-color: transparent !important;
+      background-image: none !important;
       color: #1C1B16;
       position: relative;
       min-height: 100vh;
@@ -98,7 +92,7 @@
       padding: 0;
     }
 
-    /* Fixed atmospheric Misty Sky → Pale Fog → Butter Cream canvas visible on every device */
+    /* Fixed atmospheric Misty Sky → Pale Fog → Butter Cream canvas with subtle editorial graph-paper grid */
     #fixed-bg-canvas {
       position: fixed;
       top: 0;
@@ -107,17 +101,155 @@
       height: 100vh;
       background-color: #F8F6E9;
       background-image:
+        linear-gradient(to right, rgba(28, 27, 22, 0.042) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 27, 22, 0.042) 1px, transparent 1px),
         radial-gradient(ellipse 85% 45% at 12% 14%, rgba(164, 182, 186, 0.34) 0%, transparent 62%),
         radial-gradient(ellipse 70% 42% at 88% 28%, rgba(170, 182, 180, 0.26) 0%, transparent 60%),
         radial-gradient(ellipse 65% 35% at 75% 68%, rgba(222, 220, 168, 0.18) 0%, transparent 62%),
         radial-gradient(ellipse 85% 45% at 25% 88%, rgba(196, 210, 208, 0.24) 0%, transparent 65%),
         linear-gradient(180deg, #A4B6BA 0%, #C4D2D0 16%, #EDEDE2 34%, #F8F6E9 58%, #F8F6E9 100%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
       z-index: -20;
       pointer-events: none;
     }
 
+    /* ==========================================================================
+       EDITORIAL COLLAGE / NEO-EDITORIAL TYPOGRAPHY SYSTEM
+       Tightly-tracked lowercase Instrument Serif + bold Plus Jakarta Sans marker strips
+       + UI annotation bubbles & dot-pills
+       ========================================================================== */
+    .font-playfair {
+      font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif !important;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .ec-title {
+      font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif !important;
+      font-weight: 400 !important;
+      letter-spacing: -0.03em !important;
+      line-height: 0.96 !important;
+      text-transform: lowercase;
+    }
+    .ec-word {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+      font-weight: 800 !important;
+      font-size: 0.72em;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      display: inline-block;
+      padding: 0.05em 0.18em 0.11em;
+      margin: 0 0.04em;
+      border-radius: 4px;
+      vertical-align: 0.06em;
+      text-transform: lowercase;
+      box-shadow: 0 2px 0 rgba(18, 17, 12, 0.04);
+      position: relative;
+    }
+    .ec-pink {
+      background: #FBD3DF;
+      color: #12110C;
+    }
+    .ec-sage {
+      background: #D9E6A6;
+      color: #12110C;
+    }
+    .ec-sky {
+      background: #C8E1E6;
+      color: #12110C;
+    }
+    /* Selection bar end-pins mimicking Figma/Notion text selection */
+    .ec-pin::before,
+    .ec-pin::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E88DA8;
+      top: -3px;
+      left: -3px;
+    }
+    .ec-pin::after {
+      top: auto;
+      left: auto;
+      bottom: -3px;
+      right: -3px;
+    }
+    /* Playful UI speech-bubble annotation sticker */
+    .ec-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: normal;
+      font-size: 0.92rem;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      padding: 0.42rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(18, 17, 12, 0.22);
+      box-shadow: 0 6px 16px rgba(18, 17, 12, 0.06);
+      color: #12110C;
+      position: relative;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .ec-bubble-sage { background: #CBE08F; border-color: rgba(18, 17, 12, 0.25); }
+    .ec-bubble-sky { background: #BFE0E8; border-color: rgba(18, 17, 12, 0.25); }
+    .ec-bubble-pink { background: #FBD3DF; border-color: rgba(18, 17, 12, 0.2); }
+    .ec-bubble-white { background: #FFFFFF; border-color: rgba(18, 17, 12, 0.22); }
+    .ec-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background: inherit;
+      border-right: 1px solid rgba(18, 17, 12, 0.22);
+      border-bottom: 1px solid rgba(18, 17, 12, 0.22);
+      transform: translateX(-50%) rotate(45deg);
+    }
+    /* Crisp rounded dot-indicator sticker pill */
+    .ec-dot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: -0.01em;
+      padding: 0.34rem 0.78rem;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #12110C;
+      border: 1px solid rgba(18, 17, 12, 0.16);
+      box-shadow: 0 5px 14px rgba(18, 17, 12, 0.06);
+      white-space: nowrap;
+    }
+    .ec-dot-pill::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #F4A8BF;
+      flex-shrink: 0;
+    }
+    .ec-dot-pill.dot-sage::before { background: #B8D46A; }
+    .ec-dot-pill.dot-sky::before { background: #89BFC9; }
+
+    /* Compact editorial serif sizing tweak on cards & subtitles */
+    h3.font-playfair {
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    h4.font-playfair {
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+    }
+
     .texture-red-chic {
-      background-color: #F8F6E9 !important;
+      background-color: transparent !important;
       background-image: none !important;
     }
 
@@ -550,8 +682,8 @@
       </div>
 
       <!-- Clean Name Headline -->
-      <h1 class="font-playfair text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white uppercase leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
-        POONJI SHARMA
+      <h1 class="ec-title text-6xl sm:text-7xl lg:text-8xl text-white drop-shadow-[0_6px_26px_rgba(0,0,0,0.85)]">
+        poonji <span class="ec-word ec-pink ec-pin">sharma.</span>
       </h1>
 
       <!-- Refined Description -->
@@ -652,10 +784,12 @@
   <!-- ==================== 4 STRATEGIC PILLARS ==================== -->
   <section id="about" class="py-24 px-6 sm:px-12 md:px-20 max-w-7xl mx-auto relative">
     <div class="text-center max-w-2xl mx-auto mb-16">
-      <div class="inline-flex items-center gap-2 mb-2 text-[#465B5E] font-semibold text-xs tracking-widest uppercase">
-        <span>✦</span><span>CORE PHILOSOPHY</span><span>✦</span>
+      <div class="inline-flex items-center gap-2 mb-3">
+        <span class="ec-dot-pill dot-sage">core philosophy</span>
       </div>
-      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#12110C] font-playfair">Four Strategic Pillars</h2>
+      <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
+        four <span class="ec-word ec-sage">strategic</span> pillars.
+      </h2>
       <p class="text-[#4A4940] text-sm mt-3 font-normal">How I bridge the gap between creative storytelling and measurable business growth.</p>
     </div>
 
@@ -713,13 +847,12 @@
       
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
         <div>
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E1E7D1]/90 border border-[#E0DED1] text-[#2C2B24] text-xs font-bold uppercase tracking-widest mb-3">
-            <span class="text-[#465B5E]">✦</span>
-            <span>STRATEGIC METHODOLOGY</span>
-            <span class="text-[#465B5E]">✦</span>
+          <div class="mb-3 flex flex-wrap items-center gap-2.5">
+            <span class="ec-bubble ec-bubble-sage -rotate-2">4-stage framework</span>
+            <span class="ec-dot-pill">strategic methodology</span>
           </div>
-          <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-[#12110C] font-playfair">
-            The Brand Strategy Playbook
+          <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
+            the brand <span class="ec-word ec-pink ec-pin">strategy</span> playbook.
           </h2>
           <p class="text-[#465B5E] text-sm font-semibold mt-1">How I Turn Complex Innovations into Cultural Milestones</p>
         </div>
@@ -828,7 +961,9 @@
           <div class="inline-flex items-center gap-2 mb-2 text-[#465B5E] font-semibold text-xs tracking-widest uppercase">
             <span>✦</span><span>CAPABILITIES</span><span>✦</span>
           </div>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#12110C] font-playfair">My Expertise in...!</h2>
+          <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
+          my <span class="ec-word ec-sky">expertise</span> in...!
+        </h2>
         </div>
         <p class="text-[#4A4940] text-sm max-w-md font-normal">
           A full-spectrum marketing practice combining high-level brand strategy with surgical execution.
@@ -937,13 +1072,12 @@
 
     <!-- Header Styled in Milan Editorial Theme -->
     <div class="text-center mb-8">
-      <div class="inline-flex items-center justify-center gap-3 mb-3">
-        <span class="w-10 h-[1px] bg-[#C8C6B8]"></span>
-        <span class="text-xs sm:text-sm font-semibold tracking-[0.3em] uppercase text-[#465B5E]">✦ FEATURED WORK ✦</span>
-        <span class="w-10 h-[1px] bg-[#C8C6B8]"></span>
+      <div class="inline-flex items-center justify-center gap-2.5 mb-4 flex-wrap">
+        <span class="ec-dot-pill">featured work</span>
+        <span class="ec-bubble ec-bubble-sky rotate-1">19 short-form reels</span>
       </div>
-      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#12110C] font-playfair tracking-tight">
-        Featured Video's
+      <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
+        featured <span class="ec-word ec-pink ec-pin">videos.</span>
       </h2>
       <p class="text-[#4A4940] text-sm max-w-xl mx-auto mt-2 font-light">
         High-retention vertical video formats engineered for social virality, clinical education, and corporate storytelling.
@@ -1000,13 +1134,12 @@
   <section id="anchoring" class="py-28 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto relative select-none">
     
     <div class="text-center mb-8">
-      <div class="inline-flex items-center justify-center gap-3 mb-3">
-        <span class="w-10 h-[1px] bg-[#C8C6B8]"></span>
-        <span class="text-xs sm:text-sm font-semibold tracking-[0.3em] uppercase text-[#465B5E]">✦ BROADCAST & INTERVIEWS ✦</span>
-        <span class="w-10 h-[1px] bg-[#C8C6B8]"></span>
+      <div class="inline-flex items-center justify-center gap-2.5 mb-4 flex-wrap">
+        <span class="ec-dot-pill dot-sky">broadcast &amp; interviews</span>
+        <span class="ec-bubble ec-bubble-white -rotate-1">9 episodes</span>
       </div>
-      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#12110C] font-playfair tracking-tight">
-        Long Form Videos
+      <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
+        long form <span class="ec-word ec-sky">videos.</span>
       </h2>
       <p class="text-[#4A4940] text-sm max-w-xl mx-auto mt-2 font-normal">
         Broadcast journalism, executive leadership dialogues, doctor interviews, and academic panel moderation across major media channels.
@@ -1074,11 +1207,11 @@
     <div class="max-w-7xl mx-auto px-6 sm:px-12 md:px-20">
       
       <div class="text-center max-w-3xl mx-auto mb-16">
-        <div class="inline-flex items-center gap-2 mb-2 text-[#465B5E] font-semibold text-xs tracking-widest uppercase">
-          <span>✦</span><span>INDUSTRY LEADERSHIP</span><span>✦</span>
+        <div class="inline-flex items-center gap-2 mb-3">
+          <span class="ec-dot-pill dot-sage">industry leadership</span>
         </div>
-        <h3 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#12110C] mb-4 font-playfair">
-          Brands & Institutions I've Worked With
+        <h3 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C] mb-4">
+          brands &amp; <span class="ec-word ec-sage">institutions</span> i've worked with.
         </h3>
         <p class="text-[#4A4940] text-sm font-normal">
           Partnering with tier-1 healthcare networks, surgical robotics pioneers, national news broadcasters, and leading FM radio stations.
@@ -1188,13 +1321,12 @@
     
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
       <div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E1E7D1]/90 border border-[#E0DED1] text-[#2C2B24] text-xs font-bold uppercase tracking-widest mb-3">
-          <span class="text-[#465B5E]">✦</span>
-          <span>STRATEGIC PROOF OF WORK</span>
-          <span class="text-[#465B5E]">✦</span>
+        <div class="mb-3 flex flex-wrap items-center gap-2.5">
+          <span class="ec-bubble ec-bubble-pink -rotate-1">proof of work</span>
+          <span class="ec-dot-pill dot-sage">6 launches</span>
         </div>
-        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-[#12110C] font-playfair">
-          Executive Case Studies
+        <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl text-[#12110C]">
+          executive <span class="ec-word ec-sage">case studies.</span>
         </h2>
         <p class="text-[#465B5E] text-sm font-semibold mt-1">High-Stakes Launches & Omnichannel Campaigns</p>
       </div>
@@ -1420,8 +1552,8 @@
         <div class="inline-flex items-center gap-2 mb-2 text-[#465B5E] font-semibold text-xs tracking-widest uppercase">
           <span>✦</span><span>BEHIND THE WORK</span><span>✦</span>
         </div>
-        <h2 class="text-3xl sm:text-5xl font-black tracking-tight mb-6 text-[#12110C] font-playfair">
-          Your Brand's Key to Better Marketing!
+        <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl mb-6 text-[#12110C]">
+          your brand's key to <span class="ec-word ec-sage">better</span> marketing!
         </h2>
         
         <div class="space-y-4 text-[#4A4940] text-sm sm:text-base leading-relaxed font-normal">
@@ -1477,11 +1609,12 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
         
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 mb-2 text-[#465B5E] font-semibold text-xs tracking-widest uppercase">
-            <span>✦</span><span>GET IN TOUCH</span><span>✦</span>
+          <div class="mb-4 flex flex-wrap items-center gap-2.5">
+            <span class="ec-dot-pill">get in touch</span>
+            <span class="ec-bubble ec-bubble-sky rotate-2">let's talk!</span>
           </div>
-          <h2 class="text-4xl sm:text-6xl font-black tracking-tight mb-6 font-playfair text-[#12110C]">
-            Since you have reached here:
+          <h2 class="ec-title text-5xl sm:text-6xl md:text-7xl mb-6 text-[#12110C]">
+            since you have <span class="ec-word ec-pink ec-pin">reached</span> here:
           </h2>
           <p class="text-[#4A4940] text-base max-w-lg font-light mb-8">
             Whether you need a high-impact campaign strategy, surgical launch direction, keynote speaker, or healthcare marketing consultation  &mdash;  let's build something unforgettable.
@@ -1581,8 +1714,8 @@
         <div class="flex items-center gap-3 mb-2">
           <span class="text-xs uppercase tracking-widest text-[#465B5E] font-bold font-mono">Brainlab &bull; Amrita Hospital Faridabad</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#12110C] font-playfair tracking-tight">
-          BRAINLAB &times; AMRITA HOSPITAL
+        <h2 class="ec-title text-4xl sm:text-5xl md:text-6xl text-[#12110C]">
+          brainlab &times; <span class="ec-word ec-pink">amrita</span> hospital.
         </h2>
         <p class="text-xl sm:text-2xl font-cormorant italic text-[#465B5E] mt-2 font-bold">
           Making a breakthrough impossible to ignore.
