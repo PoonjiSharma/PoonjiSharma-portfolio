@@ -769,17 +769,17 @@
   </div>
 
 
-  <!-- ==================== HERO SECTION: TEXT-BEHIND-PORTRAIT EDITORIAL COLLAGE & CURSOR SPOTLIGHT ==================== -->
-  <section id="hero" class="relative w-full h-screen overflow-hidden bg-transparent select-none" style="height: 100dvh; min-height: 640px;">
+  <!-- ==================== HERO SECTION: EDITORIAL SPOTLIGHT COVER & COLLAGE ==================== -->
+  <section id="hero" class="relative w-full overflow-hidden bg-transparent select-none flex flex-col items-center justify-center px-4 pt-20 pb-20 sm:pt-24 sm:pb-16" style="min-height: 100dvh;">
 
     <!-- LAYER 1: Soft Sky-to-Pastel Atmospheric Wash right over the Colourful Graph-Paper Canvas (z-10) -->
     <div class="absolute inset-0 z-10 pointer-events-none"
-         style="background: linear-gradient(180deg, rgba(96, 152, 204, 0.42) 0%, rgba(164, 212, 238, 0.28) 38%, rgba(238, 244, 154, 0.14) 76%, rgba(255, 255, 255, 0.35) 100%);"></div>
+         style="background: linear-gradient(180deg, rgba(96, 152, 204, 0.36) 0%, rgba(164, 212, 238, 0.24) 40%, rgba(238, 244, 154, 0.14) 76%, rgba(255, 255, 255, 0.35) 100%);"></div>
 
-    <!-- LAYER 2: BOLD, 100% READABLE DARK-INK STACKED NAME ("poonji" + "sharma" right underneath) (z-20) -->
-    <div class="absolute inset-x-0 top-[10%] sm:top-[10.5%] flex flex-col items-center justify-start z-20 pointer-events-none px-4 text-center">
+    <!-- LAYER 2: STACKED DARK-INK NAME + FRAMED STUDIO SPOTLIGHT PORTRAIT (z-20) -->
+    <div class="relative z-20 flex flex-col items-center text-center w-full max-w-5xl mx-auto">
       <!-- Top Lead Line in crisp dark ink -->
-      <p class="font-sans text-[#1C1B16] text-base sm:text-2xl lg:text-3xl font-medium tracking-[-0.02em] leading-none mb-2 sm:mb-3 max-w-full">
+      <p class="font-sans text-[#1C1B16] text-sm sm:text-xl lg:text-2xl font-medium tracking-[-0.02em] leading-none mb-2 max-w-full">
         brand strategist &amp; <strong class="font-extrabold tracking-[-0.03em]">storyteller</strong>
       </p>
 
@@ -788,50 +788,50 @@
         <span class="hero-depth-dot-l" aria-hidden="true"></span>
         <span class="hero-depth-dot-r" aria-hidden="true"></span>
         <h1 class="font-sans font-extrabold text-[#12110C] tracking-[-0.045em] leading-[0.86]"
-            style="font-size: clamp(3.1rem, 8.2vw, 7.2rem);">
+            style="font-size: clamp(2.8rem, 7.2vw, 5.8rem);">
           poonji
         </h1>
-        <!-- Cute floating stickers tucked cleanly around the edges (never blocking letters!) -->
-        <span class="ec-sticker hidden sm:inline-block" style="position:absolute; top:-0.28em; left:-0.95em; font-size:clamp(1.5rem,2.3vw,2.2rem);">🫶</span>
-        <span class="ec-sticker ec-sticker-delay hidden sm:inline-block" style="position:absolute; top:-0.26em; right:-1em; font-size:clamp(1.5rem,2.2vw,2.1rem);">💫</span>
-        <span class="ec-sticker" style="position:absolute; bottom:-0.2em; right:-0.9em; font-size:clamp(1.3rem,1.9vw,1.8rem);">✨</span>
+        <!-- Cute floating stickers tucked cleanly around the edges -->
+        <span class="ec-sticker hidden sm:inline-block" style="position:absolute; top:-0.28em; left:-0.95em; font-size:clamp(1.4rem,2.1vw,2rem);">🫶</span>
+        <span class="ec-sticker ec-sticker-delay hidden sm:inline-block" style="position:absolute; top:-0.26em; right:-1em; font-size:clamp(1.4rem,2vw,1.9rem);">💫</span>
+        <span class="ec-sticker" style="position:absolute; bottom:-0.18em; right:-0.9em; font-size:clamp(1.2rem,1.8vw,1.7rem);">✨</span>
       </div>
 
       <!-- Line 2: SHARMA directly underneath Poonji (tightly-tracked editorial serif + soft blush strip) -->
-      <div class="mt-0.5 sm:mt-1 -rotate-1 relative inline-block">
-        <span class="font-playfair italic text-[#12110C] leading-[0.85] tracking-[-0.03em] inline-block px-3 sm:px-4 pb-1 rounded-md"
-              style="font-size: clamp(2.6rem, 6.2vw, 5.4rem); background: linear-gradient(180deg, transparent 52%, rgba(255, 194, 216, 0.85) 52%, rgba(255, 194, 216, 0.85) 95%, transparent 95%);">
+      <div class="mt-0.5 sm:mt-1 -rotate-1 relative inline-block mb-5 sm:mb-6">
+        <span class="font-playfair italic text-[#12110C] leading-[0.86] tracking-[-0.03em] inline-block px-3 sm:px-4 pb-1 rounded-md"
+              style="font-size: clamp(2.3rem, 5.4vw, 4.4rem); background: linear-gradient(180deg, transparent 52%, rgba(255, 194, 216, 0.85) 52%, rgba(255, 194, 216, 0.85) 95%, transparent 95%);">
           sharma.
         </span>
       </div>
+
+      <!-- Framed Studio Spotlight Portrait (exact circular spotlight + clear specs) -->
+      <div class="relative group w-[min(84vw,390px)] sm:w-[min(50vh,430px)] aspect-square">
+        <!-- Soft pastel offset card behind portrait for editorial collage depth -->
+        <div class="hidden sm:block absolute -inset-2 rounded-[32px] bg-[#E8E6D8]/70 border border-black/10 -rotate-2 transition-transform duration-500 group-hover:rotate-0"></div>
+        <div class="relative w-full h-full rounded-[28px] overflow-hidden border-[5px] border-white/95 shadow-[0_24px_60px_rgba(18,17,12,0.24)] bg-[#6E685E] transition-transform duration-500 group-hover:scale-[1.015]">
+          <img src="images/poonji_spotlight.jpg"
+               alt="Poonji Sharma — Brand Strategist & Storyteller"
+               class="w-full h-full object-cover object-top select-none"
+               draggable="false" />
+        </div>
+      </div>
     </div>
 
-    <!-- LAYER 3: Transparent Cutout Base Portrait (Black Blazer + Clear Glasses) (z-30) -->
-    <div id="base-image-layer"
-         class="absolute inset-0 hero-cutout-layer z-30 pointer-events-none drop-shadow-[0_18px_40px_rgba(18,17,12,0.18)]"
-         style="background-image: url('images/Base_cutout.webp');">
-    </div>
-
-    <!-- LAYER 4: Transparent Cutout Reveal Portrait (White Blazer + Visor) with Cursor Spotlight Mask (z-35) -->
-    <div id="reveal-image-layer"
-         class="absolute inset-0 hero-cutout-layer z-[35] pointer-events-none transition-opacity duration-200"
-         style="background-image: url('images/Reveal_cutout.webp'); opacity: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;">
-    </div>
-
-    <!-- LAYER 5: Playful Floating Editorial Collage Stickers & CTAs (z-40) -->
-    <!-- Left Floating Glass Widget (mirrors "Do Not Disturb: On") -->
+    <!-- LAYER 3: Playful Floating Editorial Collage Stickers & CTAs (z-40) -->
+    <!-- Left Floating Glass Widget -->
     <div class="hidden md:flex items-center gap-3 hero-widget-pill px-4 py-2.5 rounded-2xl absolute left-6 lg:left-16 top-[56%] z-40 pointer-events-none -rotate-2">
       <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm">
-        <span class="text-base leading-none">🌙</span>
+        <span class="text-base leading-none">✨</span>
       </div>
       <div class="text-left leading-tight">
         <span class="block text-xs font-bold text-white tracking-tight">Brand Mode</span>
-        <span class="block text-[10px] font-medium text-white/80">On &bull; Hover portrait</span>
+        <span class="block text-[10px] font-medium text-white/80">In the spotlight</span>
       </div>
     </div>
 
     <!-- Right Editorial Italic Script Note in crisp dark ink -->
-    <div class="hidden md:flex flex-col items-start text-left absolute right-6 lg:right-14 top-[48%] z-40 max-w-[235px] pointer-events-none rotate-1">
+    <div class="hidden md:flex flex-col items-start text-left absolute right-6 lg:right-14 top-[50%] z-40 max-w-[235px] pointer-events-none rotate-1">
       <p class="font-cormorant italic text-[#12110C] text-2xl lg:text-[2.1rem] leading-[0.98] font-semibold">
         brand stories<br />that stick <span class="not-italic">👀</span>
       </p>
@@ -840,15 +840,15 @@
       </p>
     </div>
 
-    <!-- Bottom-Right Pastel Sage Vibe Pill (mirrors "Summer ⭐🌊🍸🐚 vibe") -->
-    <div class="hidden sm:inline-flex items-center gap-2 hero-vibe-pill px-4 py-2 rounded-full absolute right-6 lg:right-16 bottom-12 z-40 pointer-events-none text-xs font-medium text-[#12110C] font-playfair tracking-wide">
+    <!-- Bottom-Right Pastel Sage Vibe Pill -->
+    <div class="hidden sm:inline-flex items-center gap-2 hero-vibe-pill px-4 py-2 rounded-full absolute right-6 lg:right-16 bottom-10 z-40 pointer-events-none text-xs font-medium text-[#12110C] font-playfair tracking-wide">
       <span>360&deg;</span>
       <span>✨</span><span>🎙️</span><span>🎬</span><span>🏆</span>
       <span>impact</span>
     </div>
 
-    <!-- Subtle Bottom-Left CTA Action Pills -->
-    <div class="absolute bottom-8 sm:bottom-10 left-5 sm:left-10 lg:left-16 z-40 flex flex-wrap items-center gap-2.5 pointer-events-auto">
+    <!-- Bottom-Left CTA Action Pills -->
+    <div class="absolute bottom-6 sm:bottom-9 left-1/2 -translate-x-1/2 sm:left-10 sm:translate-x-0 lg:left-16 z-40 flex items-center justify-center sm:justify-start gap-2.5 pointer-events-auto whitespace-nowrap">
       <a href="#about" class="glass-btn px-5 py-2.5 text-xs font-semibold flex items-center gap-2 shadow-lg">
         <span>Explore Work</span>
         <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
@@ -859,7 +859,7 @@
       </a>
       <span class="hidden lg:inline-flex ec-cursor-tag ec-cursor-blue ml-1 -rotate-2">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 10-7.5 1.8L10 21 4 2z" stroke="#fff" stroke-width="1.5"/></svg>
-        hover portrait
+        brand comms
       </span>
     </div>
 
